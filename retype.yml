@@ -1,0 +1,23 @@
+input: .
+output: .retype
+
+url: docs.discremy.com
+
+start:
+# Uncomment the next line to try Retype Pro features
+# pro: true
+
+branding:
+  title: Discremy
+  label: Docs
+
+links:
+  - text: 🌐 Website
+    link: https://discremy.com/
+  - text: ⚙️ Support
+    link: https://discremy.com/support/
+  - text: 👥 Community
+    link: https://discremy.com/discord/
+
+footer:
+  copyright: "&copy; Copyright Discremy {{ year }}. All rights reserved."
