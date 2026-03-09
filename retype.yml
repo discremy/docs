@@ -3,20 +3,19 @@ output: .retype
 
 url: docs.discremy.com
 
-start:
-# Uncomment the next line to try Retype Pro features
-# pro: true
+generator:
+  recase: all
 
 branding:
   title: Discremy
   label: Docs
 
 links:
-  - text: 🌐 Website
+  - text: Website
     link: https://discremy.com/
-  - text: ⚙️ Support
+  - text: Support
     link: https://discremy.com/support/
-  - text: 👥 Community
+  - text: Community
     link: https://discremy.com/discord/
 
 footer:

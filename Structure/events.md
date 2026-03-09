@@ -1,21 +1,28 @@
 # Events
 
-Within events, the client property returns several useful properties. Such as the database property, which allows you to perform searches and save data to the MongoDB database, or the config property, which returns the properties set in `config.discremy.js`.
+Event files are loaded automatically from `src/events`.
+
+## Event format
 
 ```js
 module.exports = {
-    name: "interactionCreate",
-    run: async (client, interaction) => {
-    
-        let db = await client.database({ guildId: "123"}, "guilds");
+  name: 'interactionCreate',
+  run: async (client, interaction) => {
+    // Optional MongoDB usage
+    const guildData = await client.database({ guildId: interaction.guildId }, 'guilds');
 
-        if(interaction.customId === "my-button") {
-            db.myname = "ronaldzav"
-            await db.save()
-            
-            await interaction.reply({ content: "Your name has been saved." });
-        
-        }
+    if (interaction.isButton() && interaction.customId === 'save-name') {
+      guildData.ownerName = interaction.user.username;
+      await guildData.save();
 
-    }};
+      await interaction.reply({ content: 'Name saved successfully.' });
+    }
+  }
+};
 ```
+
+## Notes
+
+- `client.config` gives access to all values from `config.discremy.js`.
+- Optional helpers like `client.database()` are available when module is enabled and installed.
+- Keep event files focused: validate input, call services, respond.

@@ -1,6 +1,6 @@
 {
-  "version": "3.11.0",
-  "created": "2025-10-15T22:16:04Z",
+  "version": "3.12.0",
+  "created": "2026-03-09T10:29:37Z",
   "files": [
     {
       "path": ".nojekyll"
@@ -9,20 +9,43 @@
       "path": "404.html"
     },
     {
+      "path": "changelog/index.html"
+    },
+    {
+      "path": "cli/index.html"
+    },
+    {
       "path": "CNAME"
+    },
+    {
+      "path": "configuration/index.html"
     },
     {
       "path": "content\\images\\module_mongodb.png",
       "old": true
     },
     {
+      "path": "getting-started/index.html"
+    },
+    {
       "path": "index.html"
     },
     {
-      "path": "modules\\index.html"
+      "path": "modules/index.html"
     },
     {
-      "path": "modules\\mongodb\\index.html"
+      "path": "modules/mongodb/index.html"
+    },
+    {
+      "path": "modules/mysql/index.html"
+    },
+    {
+      "path": "modules\\index.html",
+      "old": true
+    },
+    {
+      "path": "modules\\mongodb\\index.html",
+      "old": true
     },
     {
       "path": "package-lock.json"
@@ -31,43 +54,95 @@
       "path": "package.json"
     },
     {
-      "path": "resources\\css\\retype.css"
+      "path": "resources/css/retype.css"
     },
     {
-      "path": "resources\\fonts\\Inter-italic-latin-var.woff2"
+      "path": "resources/fonts/Inter-italic-latin-var.woff2"
     },
     {
-      "path": "resources\\fonts\\Inter-roman-latin-var.woff2"
+      "path": "resources/fonts/Inter-roman-latin-var.woff2"
     },
     {
-      "path": "resources\\js\\config.js"
+      "path": "resources/js/config.js"
     },
     {
-      "path": "resources\\js\\lunr.js"
+      "path": "resources/js/lunr.js"
     },
     {
-      "path": "resources\\js\\prism.js"
+      "path": "resources/js/prism.js"
     },
     {
-      "path": "resources\\js\\retype.js"
+      "path": "resources/js/retype.js"
     },
     {
-      "path": "resources\\js\\search.json"
+      "path": "resources/js/search.json"
     },
     {
-      "path": "resources\\lunr.js.LICENSE.txt"
+      "path": "resources/lunr.js.LICENSE.txt"
     },
     {
-      "path": "resources\\mermaid.js.LICENSE.txt"
+      "path": "resources/mermaid.js.LICENSE.txt"
     },
     {
-      "path": "resources\\prism.js.LICENSE.txt"
+      "path": "resources/prism.js.LICENSE.txt"
     },
     {
-      "path": "resources\\retype.js.LICENSE.txt"
+      "path": "resources/retype.js.LICENSE.txt"
     },
     {
-      "path": "resources\\retype.LICENSE.txt"
+      "path": "resources/retype.LICENSE.txt"
+    },
+    {
+      "path": "resources\\css\\retype.css",
+      "old": true
+    },
+    {
+      "path": "resources\\fonts\\Inter-italic-latin-var.woff2",
+      "old": true
+    },
+    {
+      "path": "resources\\fonts\\Inter-roman-latin-var.woff2",
+      "old": true
+    },
+    {
+      "path": "resources\\js\\config.js",
+      "old": true
+    },
+    {
+      "path": "resources\\js\\lunr.js",
+      "old": true
+    },
+    {
+      "path": "resources\\js\\prism.js",
+      "old": true
+    },
+    {
+      "path": "resources\\js\\retype.js",
+      "old": true
+    },
+    {
+      "path": "resources\\js\\search.json",
+      "old": true
+    },
+    {
+      "path": "resources\\lunr.js.LICENSE.txt",
+      "old": true
+    },
+    {
+      "path": "resources\\mermaid.js.LICENSE.txt",
+      "old": true
+    },
+    {
+      "path": "resources\\prism.js.LICENSE.txt",
+      "old": true
+    },
+    {
+      "path": "resources\\retype.js.LICENSE.txt",
+      "old": true
+    },
+    {
+      "path": "resources\\retype.LICENSE.txt",
+      "old": true
     },
     {
       "path": "robots.txt"
@@ -76,13 +151,31 @@
       "path": "sitemap.xml.gz"
     },
     {
-      "path": "structure\\api_rest\\index.html"
+      "path": "structure/api_rest/index.html"
     },
     {
-      "path": "structure\\events\\index.html"
+      "path": "structure/events/index.html"
     },
     {
-      "path": "structure\\slashcommands\\index.html"
+      "path": "structure/index.html"
+    },
+    {
+      "path": "structure/slashcommands/index.html"
+    },
+    {
+      "path": "structure\\api_rest\\index.html",
+      "old": true
+    },
+    {
+      "path": "structure\\events\\index.html",
+      "old": true
+    },
+    {
+      "path": "structure\\slashcommands\\index.html",
+      "old": true
+    },
+    {
+      "path": "troubleshooting/index.html"
     }
   ]
 }

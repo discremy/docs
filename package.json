@@ -1,4 +1,10 @@
 {
+  "name": "discremy-docs",
+  "private": true,
+  "scripts": {
+    "dev": "retype start",
+    "build": "retype build"
+  },
   "dependencies": {
     "retypeapp": "^3.11.0"
   }

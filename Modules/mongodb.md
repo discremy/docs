@@ -1,47 +1,41 @@
-# MongoDB
+# MongoDB Module
 
-The following properties are requested in order to activate the MongoDB module:
+Package: `@discremy/mongodb`
 
-```js
-mongodb: {
-            enabled: true,
-            uri: "mongodb+srv://<user>:<password>@<host>",
-            name: "powerdiscord" // Name of your database
-        }
+## Install
+
+```bash
+npm i @discremy/mongodb
 ```
 
-Once the module is activated, you can start using the database property inside the client. For example:
-
-
-```js
-let db = await client.database(query, collection);
-```
-
-If you do a console.log(db) you'll get something like this:
+## Configure
 
 ```js
-{
-    propiertyExample: "data saved",
-    propiertyExample2: "Hello!",
-    save(), // async function
-    reload(); // async function
-}
+module.exports = {
+  modules: {
+    mongodb: {
+      enabled: true,
+      uri: 'mongodb://127.0.0.1:27017',
+      name: 'discremy_db'
+    }
+  }
+};
 ```
 
-When you execute the database function, the client searches for a document that matches the entered query within the collection. If one doesn't exist, it will create one in memory so you can edit it from code. When you use `db.save()`, the document will be created with the specified information in the database. The system was designed this way to avoid generating unnecessary documents.
-
-If you want to enter, modify, or delete any data within the database, you can do so in this way:
+## Use in Discremy
 
 ```js
-// Write data
-db.propiertyExample = "new data";
-await db.save();
+const profile = await client.database({ guildId: '1234567890' }, 'guilds');
 
-// Delete data
-delete db.propiertyExample;
-await db.save();
+profile.prefix = '!';
+await profile.save();
 
-// Read data
-const pe = db.propiertyExample;
-console.log(pe);
+await profile.reload();
+await profile.delete();
 ```
+
+## Notes
+
+- `client.database(query, collection)` returns a document-like object.
+- If no document exists, a new one is created from the provided query.
+- The returned object includes helper methods: `save`, `reload`, `delete`.

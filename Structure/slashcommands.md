@@ -1,32 +1,36 @@
-# SlashCommands
+# Slash Commands
 
-Slash commands are derived from a pre-generated `interactionCreate` event, so they also have the same client-side properties as their parent.
+Slash command files are loaded from `src/commands/slash`.
+
+## Command format
 
 ```js
-const { ApplicationCommandOptionType } = require("discord.js");
+const { ApplicationCommandOptionType } = require('discord.js');
 
 module.exports = {
-    name: "example", // => name of command, required
-    description: "Example command.", // Description of command, required.
-    userPerms: ["Administrator"], // Optional, if not set, anyone can use the command.
-    botPerms: ["Administrator"], // Optional, if not set the bot will not do permission checks
-    options: [ // Optional, add secondary options to the command
-        {
-            name: "option",
-            description: "Select an option",
-            type: ApplicationCommandOptionType.String,
-            required: true,
-            choices: [
-                { name: "One", value: "one-option" },
-                { name: "Two", value: "two-option" },
-            ]
-        },
-    ],
-
-    run: async (client, interaction) => {
-
-        await interaction.reply("Hello World");
-        
-    }};
+  name: 'ping',
+  description: 'Check bot latency.',
+  userPerms: ['SendMessages'],
+  options: [
+    {
+      name: 'public',
+      description: 'Send response in public channel',
+      type: ApplicationCommandOptionType.Boolean,
+      required: false
+    }
+  ],
+  run: async (client, interaction) => {
+    const isPublic = interaction.options.getBoolean('public') ?? false;
+    await interaction.reply({
+      content: `Pong! ${client.ws.ping}ms`,
+      ephemeral: !isPublic
+    });
+  }
+};
 ```
 
+## Notes
+
+- `name` and `description` are required.
+- User and message command folders are optional.
+- Commands are auto-registered on startup.
