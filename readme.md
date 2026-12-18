@@ -4,29 +4,30 @@ order: 1000
 
 # Discremy Documentation
 
-Build Discord bots quickly, with optional modules and a scalable architecture.
+Build Discord bots quickly, with optional modules, built-in REST API routing, and a scalable architecture.
 
-Discremy is a framework for Discord bot development based on JavaScript and official libraries, focused on productivity, structure, and extensibility.
+Discremy is a framework for Discord bot development based on JavaScript and `discord.js` v14, focused on productivity, safety, and extensibility.
 
 !!!info Requirements
-Use Node.js v20 or higher.
+Use **Node.js v20 or higher**.
 !!!
 
 ## Why Discremy
 
-- Fast project bootstrap with `discremy init`.
-- Premium startup preflight in CLI with dependency/config checks.
+- Fast project bootstrap with `npx discremy create my-bot` or `npx discremy init`.
+- Built-in `interactionCreate` dispatcher with `userPerms` enforcement (overridable by your own event).
+- Automatic slash, user, and message command loading (including nested folders).
+- Startup preflight in CLI with dependency and config validation plus graceful shutdown (`SIGINT`/`SIGTERM`).
 - Optional module ecosystem (`@discremy/mongodb`, `@discremy/mysql`).
-- Built-in REST API routing from files.
-- Event and command loaders with auto registration.
-- Plugin-ready core for future extensions.
+- Built-in Express 5 file-based REST API routing with `req.client` access.
+- TypeScript `.d.ts` definitions included for full IDE autocompletion.
 
 ## Quick Start
 
 Create a new project interactively:
 
 ```bash
-npx discremy init
+npx discremy create my-bot
 ```
 
 Or install manually:
@@ -46,6 +47,7 @@ npm i @discremy/mysql
 
 - [Getting Started](/Getting-Started/readme.md)
 - [Configuration](/Configuration/readme.md)
-- [CLI Preflight](/CLI/readme.md)
+- [CLI Reference](/CLI/readme.md)
+- [Project Structure](/Structure/readme.md)
 - [Modules](/Modules/readme.md)
 - [Troubleshooting](/Troubleshooting/readme.md)

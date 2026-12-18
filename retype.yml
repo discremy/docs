@@ -1,7 +1,15 @@
 input: .
 output: .retype
 
-url: docs.discremy.com
+exclude:
+  - "package.json"
+  - "package-lock.json"
+  - "retype.manifest"
+  - ".github/**"
+
+# Temporary GitHub Pages URL while waiting for discremy.js.org approval.
+# Once approved, change this to: url: discremy.js.org
+url: https://discremy.github.io/docs
 
 generator:
   recase: all
@@ -11,12 +19,12 @@ branding:
   label: Docs
 
 links:
-  - text: Website
-    link: https://discremy.com/
-  - text: Support
-    link: https://discremy.com/support/
-  - text: Community
-    link: https://discremy.com/discord/
+  - text: GitHub
+    link: https://github.com/discremy/discremy
+  - text: npm
+    link: https://www.npmjs.com/package/discremy
+  - text: Issues
+    link: https://github.com/discremy/discremy/issues
 
 footer:
   copyright: "&copy; Copyright Discremy {{ year }}. All rights reserved."

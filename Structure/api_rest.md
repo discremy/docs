@@ -1,29 +1,43 @@
-# API REST
+# REST API
 
-The REST API service is started after the bot receives the ready event.
+Discremy includes a built-in Express 5 REST API server using file-based routing from `src/api` (or `src/api/routes`). The server starts automatically during `bot.connect()` when `api.enabled` is `true`.
 
-## Route file example
+## Route File Format (Recommended)
+
+Export an object with `method`, optional `middlewares`, and `handler`:
 
 ```js
-/*
-Type: GET
-*/
-module.exports = (req, res) => {
-  return res.status(200).json({ status: 'ok' });
+module.exports = {
+  method: 'GET',
+  handler: (req, res) => {
+    return res.status(200).json({
+      status: 'ok',
+      botTag: req.client.user?.tag || null
+    });
+  }
 };
 ```
 
-## HTTP Method declaration
+## Legacy Comment Format (Supported)
 
-- Add `Type: GET`, `Type: POST`, etc. in the top comment block.
-- If method is not declared, route defaults to `GET`.
+Plain function exports with a top comment block are still supported:
 
-## Notes
+```js
+/*
+Type: POST
+*/
+module.exports = (req, res) => {
+  return res.status(200).json({ received: req.body });
+};
+```
 
-- Dynamic route params use file names like `[id].js`.
-- `index.js` maps to its folder root path.
-- API server starts when `api.enabled` is `true` in config.
+## Accessing the Discord Client
 
-!!!
-It is important that you keep the comment above where the type of request that route accepts is indicated. If you do not want to filter the type of requests, you can set `Type: ALL`
-!!!
+Every request receives `req.client` (also available at `req.app.locals.client`), giving your HTTP endpoints direct access to guilds, commands, and `client.database()`.
+
+## Routing Rules
+
+- `index.js` maps to its folder root path (`src/api/routes/index.js` → `/`).
+- Dynamic route params use bracket file names (`src/api/routes/users/[id].js` → `/users/:id`).
+- Static routes are registered automatically before parameterized routes so `/users/me` is never shadowed by `/users/:id`.
+- JSON request bodies are parsed automatically, `x-powered-by` is disabled, and unhandled errors return a safe JSON error response.

@@ -11,29 +11,44 @@ Create your first Discremy bot in minutes.
 The fastest way is using the interactive CLI:
 
 ```bash
-npx discremy init
+npx discremy create my-bot
 ```
 
-This command will ask you:
-- Project name
-- Whether to include MongoDB module
-- Whether to include MySQL module
+Or initialize inside an empty current directory:
+
+```bash
+npx discremy init .
+```
+
+The wizard will ask you for:
+- Project name (if not passed as an argument)
+- Whether to include the MongoDB module
+- Whether to include the MySQL module
 - Whether to include REST API support
-- Bot token and client ID (optional, can configure later)
+- Bot token and client ID (optional, can be set later or via environment variables)
 
 !!!success Automated Setup
-`discremy init` creates the full project structure, installs dependencies in `package.json`, and generates example commands/events.
+`discremy create` generates `package.json`, `config.discremy.js`, `index.js`, `.gitignore`, and starter command/event files. A built-in `interactionCreate` handler runs your slash commands automatically.
 !!!
 
 ## 2) Manual setup (alternative)
 
-If you prefer manual setup:
+If you prefer setting up a project manually:
 
 ```bash
 mkdir my-bot
 cd my-bot
 npm init -y
 npm i discremy
+```
+
+Create `index.js`:
+
+```js
+const Discremy = require('discremy');
+
+const bot = new Discremy();
+bot.connect();
 ```
 
 Create `config.discremy.js`:
@@ -43,13 +58,12 @@ const { GatewayIntentBits } = require('discord.js');
 
 module.exports = {
   bot: {
-    token: 'YOUR_BOT_TOKEN',
-    clientId: 'YOUR_CLIENT_ID'
+    token: process.env.DISCORD_TOKEN || 'YOUR_BOT_TOKEN',
+    clientId: process.env.DISCORD_CLIENT_ID || 'YOUR_CLIENT_ID'
   },
   intents: [
     GatewayIntentBits.Guilds,
-    GatewayIntentBits.GuildMessages,
-    GatewayIntentBits.MessageContent
+    GatewayIntentBits.GuildMessages
   ],
   api: {
     enabled: false,
@@ -58,30 +72,42 @@ module.exports = {
   modules: {
     mongodb: {
       enabled: false,
-      uri: 'mongodb://127.0.0.1:27017',
+      uri: process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017',
       name: 'discremy_db'
     },
     mysql: {
       enabled: false,
-      host: '127.0.0.1',
+      host: process.env.MYSQL_HOST || '127.0.0.1',
       port: 3306,
-      user: 'root',
-      password: '',
+      user: process.env.MYSQL_USER || 'root',
+      password: process.env.MYSQL_PASSWORD || '',
       database: 'discremy_db'
     }
   }
 };
 ```
 
-Create project structure:
+Create the project folders:
 
 ```txt
 my-bot/
   config.discremy.js
+  index.js
+  package.json
   src/
     commands/
       slash/
     events/
+```
+
+In `package.json`, set your start script:
+
+```json
+{
+  "scripts": {
+    "start": "discremy start"
+  }
+}
 ```
 
 ## 3) Start your bot
@@ -90,10 +116,10 @@ my-bot/
 npm start
 ```
 
-Or with discremy CLI:
+Or directly via the CLI:
 
 ```bash
 npx discremy start
 ```
 
-Discremy runs a preflight check before startup and reports any missing dependencies or config issues.
+Discremy runs a preflight check before startup, connects any enabled database adapters, deploys your application commands, and logs into Discord.
