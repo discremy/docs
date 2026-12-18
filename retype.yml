@@ -7,9 +7,7 @@ exclude:
   - "retype.manifest"
   - ".github/**"
 
-# Temporary GitHub Pages URL while waiting for discremy.js.org approval.
-# Once approved, change this to: url: discremy.js.org
-url: https://discremy.github.io/docs
+url: https://discremy.js.org
 
 generator:
   recase: all
