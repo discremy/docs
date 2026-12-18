@@ -2,8 +2,8 @@
   "name": "discremy-docs",
   "private": true,
   "scripts": {
-    "dev": "retype start",
-    "build": "retype build"
+    "dev": "node ./node_modules/retypeapp/retype.js start",
+    "build": "node ./node_modules/retypeapp/retype.js build"
   },
   "dependencies": {
     "retypeapp": "^4.6.0"
